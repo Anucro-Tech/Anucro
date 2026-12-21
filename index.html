@@ -477,18 +477,45 @@
       <div class="grid lg:grid-cols-2 gap-8 items-center">
         <div>
           <h2 class="text-2xl sm:text-3xl font-extrabold">See it in action</h2>
-          <p class="mt-3 text-slate-600">Prototype demonstration. The current Exacta Duo hardware and touchscreen are shown in the photos above. Contact us for a demonstration of the current system.</p>
-          <ul class="mt-4 space-y-2 text-slate-700 list-disc list-inside">
-          </ul>
+          <p class="mt-3 text-slate-600">Watch the Exacta Duo turn a circuit board into an Anucro business card. Each station dispenses a different adhesive and runs its own UV cure cycle, with no changeover between steps.</p>
+          <a class="application-link" href="#contact">Request a Demo <span aria-hidden="true">&nbsp;↗</span></a>
         </div>
-        <div class="aspect-video rounded-2xl overflow-hidden border border-slate-300 shadow-soft">
-  <video controls preload="none" class="w-full h-full object-cover" aria-label="Exacta Duo prototype demonstration">
-    <source src="videos/demo.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-</div>
+        <div class="relative aspect-video rounded-2xl overflow-hidden border border-slate-300 shadow-soft">
+          <video id="duo-film" controls playsinline preload="none" class="w-full h-full object-cover"
+                 poster="assets/exacta-duo-poster.jpg" aria-label="Exacta Duo business card demonstration">
+            <source src="assets/exacta-duo-demo.mp4" type="video/mp4">
+            <a href="assets/exacta-duo-demo.mp4">Open the demonstration video</a>
+          </video>
+          <button type="button" hidden class="duo-demo-play absolute inset-0 w-full h-full text-white hover:text-sky-100 focus-visible:outline-offset-[-6px]"
+                  aria-label="Play the Exacta Duo demo, 1 minute 12 seconds">
+            <svg class="mx-auto w-14 sm:w-16 drop-shadow-lg" aria-hidden="true" viewBox="0 0 80 80" fill="currentColor">
+              <circle cx="40" cy="40" r="39"/><path d="M32 24L57 40L32 56Z" fill="#0b2434"/>
+            </svg>
+            <span class="absolute bottom-3 right-3 rounded bg-black/75 px-2 py-1 text-xs font-semibold">1:12</span>
+          </button>
+        </div>
       </div>
     </div>
+    <script>
+    // Keep native controls if scripting is unavailable.
+    const duoFilm = document.getElementById('duo-film');
+    const duoPlay = document.querySelector('.duo-demo-play');
+    if (duoFilm && duoPlay && duoFilm.canPlayType('video/mp4')) {
+      const showControls = () => {
+        duoFilm.controls = true;
+        duoPlay.hidden = true;
+      };
+      duoPlay.addEventListener('click', () => {
+        showControls();
+        duoFilm.focus({preventScroll:true});
+        duoFilm.play().catch(showControls);
+      });
+      duoFilm.addEventListener('play', showControls);
+      duoFilm.addEventListener('error', showControls);
+      duoFilm.controls = false;
+      duoPlay.hidden = false;
+    }
+    </script>
   </section>
 
   <section id="contact" class="contact-section" aria-labelledby="contact-title">
